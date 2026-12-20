@@ -1,0 +1,14 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "expo-music-understanding": [
+        "../src/index.ts"
+      ],
+      "expo-music-understanding/*": [
+        "../src/*"
+      ]
+    }
+  }
+}
