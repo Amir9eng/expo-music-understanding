@@ -1,0 +1,53 @@
+# End-to-end test for the example app. Run from example/: maestro test .maestro/music.yaml
+# The test song is synthetic (scripts/make_song.py): 120 BPM, C major, sections at 0/8/24 s, drums and bass from 8 s, no vocals.
+appId: com.amir9eng.musicunderstanding.example
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "isAvailable\\(\\): true"
+    timeout: 60000
+
+# Full analysis
+- tapOn: "Test song"
+- extendedWaitUntil:
+    visible: "Analysed in .* ms, on-device"
+    timeout: 120000
+- assertVisible: "120 BPM"
+- assertVisible: "C major"
+- assertVisible: ".*LUFS"
+- assertVisible: "0.0–8.0s · 8.0–24.0s · 24.0–40.0s"
+- takeScreenshot: maestro-music-top
+- scrollUntilVisible:
+    element: "drum · 8.0.*"
+    centerElement: true
+- assertVisible: "bass · 8.0.*"
+- scrollUntilVisible:
+    element: "vocal · not detected"
+    centerElement: true
+- scrollUntilVisible:
+    element: "80 beats · 20 bars"
+    centerElement: true
+
+# Only the rhythm: other analyses are skipped
+- scrollUntilVisible:
+    element: "Rhythm only"
+    direction: UP
+- tapOn: "Rhythm only"
+- extendedWaitUntil:
+    visible: "Analysed in .* ms, on-device"
+    timeout: 120000
+- assertVisible: "120 BPM"
+- assertNotVisible: "SECTIONS"
+
+# Error path
+- tapOn: "Missing file"
+- extendedWaitUntil:
+    visible: "ERR_AUDIO_NOT_FOUND.*"
+    timeout: 15000
+
+# Cancellation: the example starts an analysis and calls cancelAnalysis() 1 s later from JS
+# (Maestro can't tap mid-analysis: it waits for the spinner to stop before tapping).
+- tapOn: "Start \\+ cancel after 1 s"
+- extendedWaitUntil:
+    visible: "ERR_ANALYSIS_CANCELLED.*"
+    timeout: 30000
