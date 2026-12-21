@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Fix the error code for an invalid `uri`: it was `ERR_INVALID_AUDIO_UR_I`, and is now `ERR_INVALID_AUDIO_URI` as documented.
+
 ## 0.1.1
 
 - README: add a screenshot of an analysed song. No code changes.
