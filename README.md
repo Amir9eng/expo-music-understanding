@@ -2,6 +2,12 @@
 
 Apple's **Music Understanding** (iOS 27) for Expo and React Native: tempo (BPM), every beat and bar, musical key, song structure, pace, loudness (LUFS) and when vocals, drums and bass play. Analysed **on-device**.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Amir9eng/expo-music-understanding/main/docs/analysis.png" alt="Tempo, key, loudness, song sections and instrument activity" width="360">
+  <br>
+  <sub>A 40-second test song analysed by the example app.</sub>
+</p>
+
 ```ts
 import { analyze } from 'expo-music-understanding';
 
