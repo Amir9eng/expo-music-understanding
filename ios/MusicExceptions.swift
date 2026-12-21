@@ -1,12 +1,13 @@
 import ExpoModulesCore
 
 // JS `error.code` comes from the class name: UnsupportedOSException → "ERR_UNSUPPORTED_OS".
+// Write "Uri", not "URI": Expo would turn "URI" into "UR_I".
 
 final class UnsupportedOSException: Exception, @unchecked Sendable {
   override var reason: String { "Music analysis needs iOS 27 or newer. Check isAvailable() before calling." }
 }
 
-final class InvalidAudioURIException: GenericException<String>, @unchecked Sendable {
+final class InvalidAudioUriException: GenericException<String>, @unchecked Sendable {
   override var reason: String {
     "Not a local audio file: '\(param)'. Pass a file:// URI or an absolute path (for example from expo-document-picker or expo-asset)."
   }

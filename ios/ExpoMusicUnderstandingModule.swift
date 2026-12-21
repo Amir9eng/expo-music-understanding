@@ -70,7 +70,7 @@ func fileURL(from uri: String) throws -> URL {
   } else if let parsed = URL(string: uri), parsed.isFileURL {
     url = parsed
   } else {
-    throw InvalidAudioURIException(uri)
+    throw InvalidAudioUriException(uri)
   }
   guard FileManager.default.fileExists(atPath: url.path) else { throw AudioNotFoundException(uri) }
   return url
