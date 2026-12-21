@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- README: add a screenshot of an analysed song. No code changes.
+
 ## 0.1.0
 
 First release.

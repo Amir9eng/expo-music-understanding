@@ -1,6 +1,6 @@
 {
   "name": "expo-music-understanding",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Apple Music Understanding for Expo and React Native: tempo (BPM), beats, key, song structure, loudness and instrument activity, analysed on-device. iOS 27+.",
   "main": "build/index.js",
   "types": "build/index.d.ts",
